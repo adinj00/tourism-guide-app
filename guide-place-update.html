@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css"
+        integrity="sha512-MV7K8+y+gLIBoVD59lQIYicR65iaqukzvf/nwasF0nqhPay5w/9lJmVM2hMDcnK1OnMGCdVK+iQrJ7lzPJQd1w=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="input-btn.css">
+    <title>B&H Tour | Guide place update</title>
+    <style>
+        .msg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            user-select: none;
+        }
+
+        .attraction {
+            position: relative;
+        }
+
+        .attraction button {
+            margin-right: 5px;
+        }
+
+        .attraction .close-btn {
+            cursor: pointer;
+            position: absolute;
+            right: -5px;
+            top: -5px;
+            background-color: var(--red-color);
+            color: var(--white-color);
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            text-align: center;
+            line-height: 16px;
+        }
+
+        .attraction .close-btn:hover {
+            background-color: var(--red-hover-color);
+        }
+
+        button.full:first-of-type {
+            margin-bottom: 20px;
+        }
+
+        .attr {
+            display: flex;
+            margin-bottom: 10px;
+            gap: 1rem;
+        }
+
+        .attr input {
+            margin-bottom: 0;
+        }
+
+        .attr button {
+            margin-top: 0;
+        }
+
+        button.attraction {
+            margin-top: 0;
+            letter-spacing: normal;
+        }
+
+        #attraction-container {
+            margin-bottom: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .ava {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="fixed">
+        <button class="back-history">
+            <i class="fa-solid fa-angle-left"></i>
+        </button>
+        <h1>B&H Tour</h1>
+    </header>
+    <main class="full-size-with-header">
+        <div class="box">
+            <form id="checkout">
+                <label for="city-name">City name<span id="city-name-lbl"></span></label>
+                <input type="text" autocomplete="off" id="city-name" placeholder="Type name here..">
+
+                <label for="city-description">City description<span id="city-description-lbl"></span></label>
+                <textarea rows="10" autocomplete="off" id="city-description" placeholder="Type description here.."
+                    spellcheck="false"></textarea>
+
+                <label>Pictures<span id="picture-lbl"> - max 5 pictures</span> </label>
+                <div class="picture mid-border frame">
+                    <span class="viewer__prev">
+                        <i class="fa-solid fa-angle-left"></i>
+                    </span>
+                    <span class="viewer__next">
+                        <i class="fa-solid fa-angle-right"></i>
+                    </span>
+                    <span class="corner remove">
+                        <i class="fa-solid fa-xmark"></i>
+                    </span>
+                    <span class="corner index"></span>
+                    <span class="msg">No pictures</span>
+                    <img>
+                </div>
+                <button id="picture-add" class="full" type="button">+ Add Picture</button>
+                <input type="file" accept="image/*" id="file-input" multiple>
+
+                <label>Attractions<span id="attraction-lbl"> - max 8 attractions</span> </label>
+                <div class="attr">
+                    <input type="text" id="attraction-input" placeholder="Enter attraction...">
+                    <button id="attraction-add" type="button">Add</button>
+                </div>
+
+                <div id="attraction-container"></div>
+
+                <label>Tour duration in day periods</label>
+                <div class="radio-container">
+                    <label class="radio-label">
+                        <input type="radio" class="duration" name="duration" value="one">
+                        <span class="custom-radio"></span>
+                        one (4h)
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" class="duration" name="duration" value="two">
+                        <span class="custom-radio"></span>
+                        two (full day)
+                    </label>
+                </div>
+
+                <div class="ava">
+                    <label>Tour availability</label>
+                    <div class="radio-container">
+                        <label class="radio-label">
+                            <input type="radio" class="status" name="status" value="available">
+                            <span class="custom-radio"></span>
+                            Available
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" class="status" name="status" value="unavailable">
+                            <span class="custom-radio"></span>
+                            Unavailable
+                        </label>
+                    </div>
+                </div>
+
+                <div class="line"></div>
+                <button class="full" id="city-manipulation" type="button"></button>
+            </form>
+        </div>
+    </main>
+    <div class="toast hidden-toast hidden"></div>
+
+    <script src="js/array-of-places.js"></script>
+    <script src="js/guide-place-details.js"></script>
+    <script src="js/toast.js"></script>
+    <script src="js/string-operations.js"></script>
+    <script>
+        // insertAfter(addButton, document.getElementById("picture"));
+        function insertAfter(newNode, existingNode) {
+            existingNode.parentNode.insertBefore(newNode, existingNode.nextSibling);
+        }
+    </script>
+</body>
+
+</html>

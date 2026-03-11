@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css"
+        integrity="sha512-MV7K8+y+gLIBoVD59lQIYicR65iaqukzvf/nwasF0nqhPay5w/9lJmVM2hMDcnK1OnMGCdVK+iQrJ7lzPJQd1w=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="checkout-css2.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="input-btn.css">
+    <link rel="stylesheet" href="input-button.css">
+    <style>
+        .schedule {
+            display: grid;
+            grid-template-rows: repeat(2, auto);
+            grid-template-columns: repeat(8, 1fr);
+            gap: 2px;
+            text-align: center;
+        }
+
+        .schedule .date-cell {
+            /* height: 30px; */
+            width: 30px;
+            flex-direction: column;
+            border-radius: 5px;
+        }
+
+        .date-cell div {
+            font-size: 8px;
+        }
+
+        .schedule .date-cell,
+        .schedule .city-cell,
+        .schedule .hour-cell {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        div.today {
+            background-color: var(--green-color);
+            color: black;
+        }
+
+        /* .grid-item { */
+        .city-cell {
+            border: 1px solid #ccc;
+            border: 1px solid var(--border-color);
+            background-color: var(--box-in-box-color);
+            border-radius: 15px;
+            height: 30px;
+            width: 30px;
+            cursor: pointer;
+        }
+
+        .city-cell:hover {
+            background-color: var(--box-in-box-color-2);
+        }
+
+
+        .d-2 {
+            height: 62px;
+            grid-row: span 2 / auto;
+        }
+
+        .active-cell {
+            background-color: var(--red-color);
+        }
+
+        .active-cell:hover {
+            background-color: var(--red-hover-color);
+        }
+
+        div.month {
+            text-align: center;
+        }
+
+        div.hour-cell.first {
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .left-right {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        h3 span,
+        h2 span {
+            font-weight: normal;
+            margin-left: 10px;
+            color: white;
+            /* color: var(--green-color); */
+        }
+
+        h3 {
+            /* margin: 1rem 0; */
+            color: var(--green-color);
+        }
+
+        .fa-angle-left,
+        .fa-angle-right {
+            cursor: pointer;
+            padding: 2px;
+            background-color: var(--green-color);
+            color: black;
+        }
+
+        .fa-angle-left:hover,
+        .fa-angle-right:hover {
+            background-color: var(--green-hover-color);
+        }
+
+        .select {
+            border: 1px solid #6C7A89;
+            -webkit-border-radius: 50px;
+            -moz-border-radius: 50px;
+            -ms-border-radius: 50px;
+            border-radius: 50px;
+            overflow: hidden;
+
+            padding: 8px 10px;
+            background: var(--input-color);
+            cursor: pointer;
+
+            margin-bottom: 15px;
+
+            position: relative;
+        }
+
+        .select:focus-within {
+            border: 1px solid var(--green-color);
+        }
+
+        .select select {
+            background: none;
+            border: none;
+            -webkit-border-radius: 5px;
+            -moz-border-radius: 5px;
+            -ms-border-radius: 5px;
+            border-radius: 5px;
+            letter-spacing: 1px;
+            color: var(--white-color);
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            cursor: pointer;
+            width: 102px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .select select option {
+            background: var(--box-color);
+        }
+
+        .inputs {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .inputs>div {
+            width: calc(50% - 5px);
+            position: relative;
+        }
+
+        p.output {
+            font-size: var(--font-19);
+            position: absolute;
+            top: -5px;
+            right: 0;
+        }
+
+        .inputs div p+div {
+            margin-top: 5px;
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 5px;
+            padding: 0;
+            background: linear-gradient(to right, var(--green-color), var(--green-hover-color));
+            /* Change the colors as needed */
+            outline: none;
+            opacity: 0.7;
+            -webkit-transition: .2s;
+            transition: opacity .2s;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 15px;
+            height: 15px;
+            background: white;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 15px;
+            height: 15px;
+            background: white;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        span.today {
+            background-color: var(--green-color);
+            padding: 0 5px;
+            border-radius: 10px;
+            cursor: pointer;
+            user-select: none;
+            color: black;
+            position: absolute;
+            right: 0;
+            top: 0;
+        }
+
+        span.today:hover {
+            background-color: var(--green-hover-color);
+        }
+
+        .calendar-header {
+            position: relative;
+            margin-bottom: 5px;
+        }
+
+        .info h3 {
+            width: 60px;
+            display: inline-block;
+        }
+
+        .info span {
+            font-size: 1.17em;
+        }
+
+        .tourist-list li {
+            list-style: none;
+            padding: 2px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+        }
+
+        .tourist-list li:nth-child(odd) {
+            background-color: var(--box-in-box-color);
+        }
+
+        .tourist-list li span:first-child {
+            display: inline-block;
+            width: 20px;
+        }
+
+        .tourist-list li span:last-child {
+            float: right;
+        }
+
+        .select i {
+            position: absolute;
+            right: 10px;
+            top: 11px;
+        }
+
+        input[type="text"] {
+            padding: 8px 10px;
+        }
+    </style>
+    <title>B&H Tour | Tours</title>
+</head>
+
+<body>
+    <header class="fixed">
+        <h1>B&H Tour</h1>
+    </header>
+    <main>
+        <div class="box">
+            <div class="h-line">
+                <h2>Schedule</h2>
+                <div class="line"></div>
+            </div>
+            <div class="calendar-header">
+                <div class="month"></div>
+                <span class="today">Today</span>
+            </div>
+            <div class="schedule"></div>
+
+            <div class="line"></div>
+
+            <div class="info info-date">
+                <h3>Date:</h3>
+                <span></span>
+            </div>
+            <div class="info info-time">
+                <h3>Time:</h3>
+                <span></span>
+            </div>
+            <div class="info info-city hidden">
+                <h3>City:</h3>
+                <span></span>
+            </div>
+            <div class="info info-places hidden">
+                <h3>Places:</h3>
+                <span></span>
+            </div>
+
+            <div class="line"></div>
+            <h3 class="message hidden"></h3>
+            <div class="inputs hidden">
+                <div>
+                    <label>City select<span id="city-select-lbl"></span></label>
+                    <div id="city" class="select">
+                        <select id="city-select">
+                            <option value="-1"></option>
+                        </select>
+                        <i class="fa-solid fa-caret-down"></i>
+                    </div>
+                </div>
+
+                <div>
+                    <label>Meeting Point<span id="meeting-point-lbl"></span></label>
+                    <input type="text" id="meeting-point" spellcheck="false">
+                </div>
+
+                <div>
+                    <label>Price in €</label>
+                    <p class="output output-price"></p>
+                    <div>
+                        <input type="range" class="slider price" min="10" max="200" value="30" step="5">
+                    </div>
+                </div>
+
+                <div>
+                    <label>Tourists</label>
+                    <p class="output output-number"></p>
+                    <div>
+                        <input type="range" class="slider number" min="10" max="40" value="20" step="5">
+                    </div>
+                </div>
+            </div>
+
+            <button class="full schedule-button hidden" type="button">Add to schedule</button>
+            <button class="full tourist-button hidden" type="button">Show tourists</button>
+
+            <ul class="tourist-list"></ul>
+        </div>
+    </main>
+    <footer class="fixed">
+        <nav>
+            <ul class="menu">
+                <li></li>
+                <li class="active"></li>
+                <li></li>
+                <li></li>
+            </ul>
+        </nav>
+    </footer>
+    <div class="toast hidden-toast hidden">Try other city or date</div>
+    <script>
+        const isGuide = true;
+        const isClient = false;
+    </script>
+    <script src="script.js"></script>
+    <script src="js/array-of-users.js"></script>
+    <script src="js/array-of-places.js"></script>
+    <script src="js/guide-tours2.js"></script>
+    <script src="js/toast.js"></script>
+    <script src="js/tourist-list-generator.js"></script>
+    <script src="js/string-operations.js"></script>
+</body>
+
+</html>

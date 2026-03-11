@@ -1,0 +1,170 @@
+*:focus {
+    outline: none;
+}
+
+input,
+textarea {
+    width: 100%;
+    border: 1px solid var(--border-color);
+    padding: 8px 19px;
+    /* border-radius: 50px; */
+    border-radius: 19px;
+    letter-spacing: 1px;
+    color: var(--white-color);
+    margin-bottom: 15px;
+    background-color: var(--input-light-color);
+    transition: all 0.2s linear;
+}
+
+input:focus,
+textarea:focus {
+    border: 1px solid var(--green-color);
+}
+
+.box input,
+textarea {
+    background-color: var(--input-color);
+}
+
+textarea {
+    resize: none;
+    vertical-align: top;
+}
+
+button {
+    background-color: var(--green-color);
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    color: var(--black-color);
+    cursor: pointer;
+    font-size: 1.3rem;
+    outline: none;
+    transition: all 0.2s linear;
+}
+
+button.full {
+    width: 100%;
+    /* margin-top: 0; */
+    /* margin-bottom: 15px; */
+    margin-bottom: 10px;
+}
+
+button:hover {
+    background-color: var(--green-hover-color);
+}
+
+#sign-in,
+#sign-up {
+    float: right;
+}
+
+.to-sign-up,
+.to-sign-in,
+#cancel {
+    background: none;
+    color: var(--white-color);
+    /* border: 1px solid var(--white-color); */
+    outline: 1px solid var(--white-color);
+}
+
+.to-sign-up:hover,
+.to-sign-in:hover,
+#cancel:hover {
+    background: none;
+    color: var(--green-color);
+    /* border: 1px solid var(--green-color); */
+    outline: 1px solid var(--green-color);
+}
+
+.more-info,
+.filter {
+    padding: 0.7rem 0.9rem;
+}
+
+.price {
+    padding: 0.7rem 0.8rem;
+    font-size: 1.2rem;
+}
+
+.filter {
+    font-size: 1.2rem;
+}
+
+.attraction {
+    padding: 0.7rem;
+    font-size: 1.1rem;
+}
+
+.delete,
+.edit,
+.image {
+    height: 3.5rem;
+    width: 3.5rem;
+}
+
+.back-history {
+    position: absolute;
+    left: 1rem;
+    top: 2rem;
+    width: 4rem;
+    height: 4rem;
+    background: none;
+    color: var(--white-color);
+}
+
+.back-history:hover {
+    background: var(--box-color);
+}
+
+.back-history i {
+    font-size: var(--font-19);
+    /* line-height: 4rem; */
+}
+
+.add-city {
+    position: fixed;
+    left: 1rem;
+    /* bottom: 8rem; */
+    top: 50rem;
+    width: 6rem;
+    height: 6rem;
+    box-shadow: rgb(0 0 0 / 25%) 0px 14px 28px, rgb(0 0 0 / 22%) 0px 10px 10px;
+}
+
+.add-city i {
+    font-size: 3rem;
+}
+
+form button,
+.schedule-button {
+    margin-top: 1rem;
+    margin-top: 10px;
+}
+
+form button,
+.delete-modal div button,
+.sign-out,
+.schedule-button,
+.tourist-button {
+    padding: 10px 12px;
+    letter-spacing: 2px;
+}
+
+#checkout #cardnumber {
+    letter-spacing: 2px;
+}
+
+#checkout #cvc {
+    width: 120px;
+    letter-spacing: 2px;
+}
+
+button.sign-out i {
+    margin-right: 10px;
+}
+
+/* for modal */
+.delete-modal>div {
+    padding: 10px 10px 0;
+}

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css"
+        integrity="sha512-MV7K8+y+gLIBoVD59lQIYicR65iaqukzvf/nwasF0nqhPay5w/9lJmVM2hMDcnK1OnMGCdVK+iQrJ7lzPJQd1w=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="checkout-css2.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="input-btn.css">
+    <link rel="stylesheet" href="input-button.css">
+    <style>
+        img {
+            width: 60%;
+            opacity: 0.4;
+            position: absolute;
+            bottom: 0;
+            right: 0;
+        }
+
+        h3 span {
+            font-weight: normal;
+            color: var(--green-color);
+        }
+
+        iframe {
+            border-radius: 0.8rem;
+            width: 254.92px;
+            height: 254.92px;
+            border: 0;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .column {
+            flex: 1;
+            border: 1px solid var(--border-color);
+            border-top-width: 2px;
+            border-radius: 10px;
+            padding-top: 5px;
+            padding-left: 10px;
+            overflow: hidden;
+            position: relative;
+            height: 80px;
+            background-color: var(--input-color);
+            cursor: pointer;
+        }
+
+        .first {
+            background-color: rgb(235 40 40 / 0.3);
+        }
+
+        .second {
+            background-color: rgb(72 57 209 / 0.3);
+        }
+
+        .third {
+            background-color: rgb(243 215 32 / 0.3);
+        }
+
+        .four {
+            background-color: rgb(0 234 255 / 0.3);
+        }
+
+        canvas {
+            cursor: pointer;
+        }
+    </style>
+    <title>B&H Tour | Statistic</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <header class="fixed">
+        <h1>B&H Tour</h1>
+    </header>
+    <main>
+        <div class="box">
+            <div class="h-line">
+                <h2>Statistic</h2>
+                <div class="line"></div>
+            </div>
+
+            <div class="container">
+                <div class="row">
+                    <div class="column first">
+                        <h3 class="total-earning"></h3>
+                        <img src="pictures/illustrations/calculator.svg" alt="Calcultor">
+                    </div>
+                    <div class="column second">
+                        <h3 class="total-tourists"></h3>
+                        <img src="pictures/illustrations/output.png" alt="Tourists">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="column third">
+                        <h3 class="no-of-places"></h3>
+                        <img src="pictures/illustrations/river.svg" alt="Tourists">
+                    </div>
+                    <div class="column four">
+                        <h3 class="total-tours"></h3>
+                        <img src="pictures/illustrations/travel-2.svg" alt="Tourists">
+                    </div>
+                </div>
+            </div>
+            <!-- <div class="line"></div> -->
+            <!-- <canvas id="myChart-1"></canvas> -->
+            <!-- <h2>Tourists</h2> -->
+            <div class="h-line">
+                <h2>Earnings</h2>
+                <div class="line"></div>
+            </div>
+            <canvas id="myChart-2"></canvas>
+            <!-- <h2>Earnings</h2> -->
+            <div class="h-line">
+                <h2>Tourists</h2>
+                <div class="line"></div>
+            </div>
+            <canvas id="myChart-3"></canvas>
+        </div>
+    </main>
+    <footer class="fixed">
+        <nav>
+            <ul class="menu">
+                <li></li>
+                <li></li>
+                <li class="active"></li>
+                <li></li>
+            </ul>
+        </nav>
+    </footer>
+
+    <script>
+        const isGuide = true;
+        const isClient = false;
+    </script>
+    <script src="script.js"></script>
+    <script src="js/array-of-users.js"></script>
+    <script src="js/array-of-places.js"></script>
+    <script src="js/guide-statistic.js"></script>
+</body>
+
+</html>

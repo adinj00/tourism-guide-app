@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css"
+        integrity="sha512-MV7K8+y+gLIBoVD59lQIYicR65iaqukzvf/nwasF0nqhPay5w/9lJmVM2hMDcnK1OnMGCdVK+iQrJ7lzPJQd1w=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>B&H Tour | Guide places</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="checkout-css2.css">
+    <link rel="stylesheet" href="input-button.css">
+    <link rel="stylesheet" href="input-btn.css">
+    <style>
+        #cities-list {
+            padding-bottom: 50px;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        i.fa-circle-xmark {
+            position: absolute;
+            top: 19px;
+            right: 10px;
+            color: var(--white-decor-color);
+            transition: color 0.5s;
+            cursor: pointer;
+        }
+
+        i.fa-circle-xmark:hover {
+            color: var(--green-color);
+        }
+
+        input {
+            padding-right: 35px;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="fixed">
+        <h1>B&H Tour</h1>
+    </header>
+    <main>
+        <div class="search-box">
+            <input type="text" id="search-city" placeholder="Search places" spellcheck="false">
+            <i class="fa-regular fa-circle-xmark fa-xl"></i>
+        </div>
+        <div id="cities-list"></div>
+    </main>
+    <button class="add-city"><i class="fa-solid fa-plus"></i></button>
+
+    <footer class="fixed">
+        <nav>
+            <ul class="menu">
+                <li class="active"></li>
+                <li></li>
+                <li></li>
+                <li></li>
+            </ul>
+        </nav>
+    </footer>
+
+    <div class="delete-modal hidden-modal two hidden">
+        <h1>Delete City?</h1>
+        <div>
+            <button class="full" id="remove">Remove</button>
+            <button class="full" id="cancel">Cancel</button>
+        </div>
+    </div>
+    <div class="blur hidden"></div>
+
+    <script>
+        const isGuide = true;
+        const isClient = false;
+    </script>
+    <script src="script.js"></script>
+    <script src="js/array-of-places.js"></script>
+    <script src="js/guide-places.js"></script>
+    <script src="js/modal.js"></script>
+</body>
+
+</html>

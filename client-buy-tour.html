@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css"
+        integrity="sha512-MV7K8+y+gLIBoVD59lQIYicR65iaqukzvf/nwasF0nqhPay5w/9lJmVM2hMDcnK1OnMGCdVK+iQrJ7lzPJQd1w=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>B&H Tour | Tour</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="checkout-css.css">
+    <link rel="stylesheet" href="input-btn.css">
+    <style>
+        .two-inputs {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .info h3,
+        .info h2 {
+            width: 60px;
+            display: inline-block;
+            color: var(--green-color);
+        }
+
+        .info h3+span {
+            font-size: 1.17em;
+        }
+
+        .info h2+span {
+            font-size: 1.5em;
+        }
+
+        /* input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        } */
+    </style>
+</head>
+
+<body>
+    <header class="fixed">
+        <button class="back-history">
+            <i class="fa-solid fa-angle-left"></i>
+        </button>
+        <h1>B&H Tour</h1>
+    </header>
+    <main>
+        <div class="box">
+            <div class="h-line">
+                <h2>Tour details</h2>
+                <div class="line"></div>
+            </div>
+
+            <div class="info">
+                <h3>City:</h3>
+                <span id="city"></span>
+            </div>
+            <div class="info">
+                <h3>Date:</h3>
+                <span id="date"></span>
+            </div>
+            <div class="info">
+                <h3>Time:</h3>
+                <span id="time"></span>
+            </div>
+            <div class="info">
+                <h3>Places:</h3>
+                <span id="places-left"></span>
+            </div>
+
+            <div class="line"></div>
+            <div class="info">
+                <h2>Price:</h2>
+                <span id="price"></span>
+            </div>
+        </div>
+        <div class="box">
+            <form id="checkout">
+                <div class="cards">
+                    <i class="fa-brands fa-cc-visa card"></i>
+                    <i class="fa-brands fa-cc-mastercard card"></i>
+                    <i class="fa-brands fa-cc-discover card"></i>
+                    <i class="fa-brands fa-cc-diners-club card"></i>
+                    <i class="fa-brands fa-cc-amex card"></i>
+                </div>
+
+                <label for="card-number">Card Number<span id="card-number-lbl"></span></label>
+                <input id="card-number" pattern="[0-9]{13,16}" type="text" name="cardnumber" required="true"
+                    placeholder="1111 2222 3333 4444" maxlength="19">
+
+                <label for="card-holder">Card Holder<span id="card-holder-lbl"></span></label>
+                <input id="card-holder" type="text" name="name" required="true" maxlength="50" placeholder="Cardholder"
+                    spellcheck="false">
+
+                <div class="two-inputs">
+                    <div>
+                        <label>Expiration Date<span id="date-lbl"></span></label>
+                        <div id="left">
+                            <select name="month" id="month" size="1">
+                                <option value="00">MM</option>
+                            </select>
+                            <p>/</p>
+                            <select name="year" id="year" size="1">
+                                <option value="00">YY</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="cvc">CVC/CVV<span id="cvc-lbl"></span></label>
+                        <input id="cvc" type="text" placeholder="Cvc/Cvv" maxlength="3" />
+                    </div>
+                </div>
+
+                <button id="purchase" class="full" type="button" name="purchase">Purchase</button>
+            </form>
+        </div>
+
+        <div class="dates">
+        </div>
+    </main>
+    <footer class="fixed">
+        <nav>
+            <ul class="menu">
+                <li class="active"></li>
+                <li></li>
+                <li></li>
+                <li></li>
+            </ul>
+        </nav>
+    </footer>
+    <div class="toast hidden-toast hidden"></div>
+
+    <script>
+        const isGuide = false;
+        const isClient = true;
+    </script>
+    <script src="script.js"></script>
+    <script src="js/array-of-places.js"></script>
+    <script src="js/toast.js"></script>
+    <script src="js/string-operations.js"></script>
+    <script src="js/client-buy-tour.js"></script>
+</body>
+
+</html>

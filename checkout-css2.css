@@ -1,0 +1,335 @@
+/* * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-transition: 0.2s ease-in-out;
+    -moz-transition: 0.2s ease-in-out;
+    -o-transition: 0.2s ease-in-out;
+    transition: 0.2s ease-in-out;
+    font-family: "proxima-nova", sans-serif;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color: #6C7A89;
+} */
+
+*:focus {
+    outline: none;
+}
+
+/* body {
+    background-color: #e2fbf5;
+} */
+
+/* #wrapper {
+    position: absolute;
+    top: 50%;
+    margin-top: -240px;
+    left: 0;
+    width: 100%;
+} */
+
+/* #container {
+    width: 720px;
+    height: 480px;
+    margin: 0 auto;
+    box-shadow: 1px 1px 10px 2px rgba(0, 0, 0, 0.2);
+    -webkit-border-radius: 5px;
+    -moz-border-radius: 5px;
+    -ms-border-radius: 5px;
+    border-radius: 5px;
+    overflow: hidden;
+    background: #b3bead;
+    background: -moz-linear-gradient(45deg, #b3bead 0%, #dfe5d7 60%, #fcfff4 100%);
+    background: -webkit-linear-gradient(45deg, #b3bead 0%, #dfe5d7 60%, #fcfff4 100%);
+    background: linear-gradient(45deg, #b3bead 0%, #dfe5d7 60%, #fcfff4 100%);
+} */
+
+/* #info {
+    width: 52%;
+    height: 480px;
+    float: left;
+    background: -moz-linear-gradient(45deg, #95a5a6 0%, rgba(208, 215, 216, 0) 56%, rgba(255, 255, 255, 0) 100%);
+    background: -webkit-linear-gradient(45deg, #95a5a6 0%, rgba(208, 215, 216, 0) 56%, rgba(255, 255, 255, 0) 100%);
+    background: linear-gradient(45deg, #95a5a6 0%, rgba(208, 215, 216, 0) 56%, rgba(255, 255, 255, 0) 100%);
+}
+
+#info #product {
+    width: 500px;
+    margin: -50px 0 -85px -65px;
+}
+
+#info p {
+    width: 100%;
+    text-align: center;
+    line-height: 1.5em;
+    letter-spacing: 1px;
+}
+
+#info #price {
+    width: 50%;
+    margin: 0 auto;
+    letter-spacing: 1px;
+}
+
+#info #price h2 {
+    width: 100%;
+    text-align: center;
+    font-weight: 700;
+    color: #000;
+    padding-top: 10px;
+} */
+
+/* #payment {
+    width: 40%;
+    float: right;
+    padding: 95px 50px 25px 0;
+} */
+
+/* #checkout {
+    width: 100%;
+} */
+
+/* #checkout input,
+.form-holder input {
+    margin-bottom: 15px;
+} */
+
+.cards {
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-evenly;
+}
+
+#checkout .cards i {
+    font-size: 30px;
+    color: #BDC3C7;
+}
+
+#checkout #cvc-label {
+    /* margin-left: 25px; */
+    margin-left: 46px;
+}
+
+/* #checkout .card {
+    width: 18%;
+    margin: 0 2%;
+    border: none;
+    background: none;
+    height: 50px;
+    cursor: pointer;
+    -webkit-filter: grayscale(100%);
+    filter: grayscale(100%);
+    font-size: 30px;
+} */
+
+/* #checkout .card:focus {
+    -webkit-filter: none;
+    filter: none;
+}
+
+#checkout #visa {
+    background-image: url("http://enwaara.se/codepen/visa.png");
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+}
+
+#checkout #mastercard {
+    background-image: url("http://enwaara.se/codepen/mastercard.png");
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: 118%;
+} */
+
+/* #checkout #cardnumber,
+#checkout #cardholder,
+#checkout #cvc,
+.form-holder input[type="text"],
+.form-holder input[type="password"],
+.form-holder input[type="email"],
+.form-holder input[type="checkbox"],
+.form-holder textarea {
+    width: 100%;
+    background: none;
+    border: 1px solid #6C7A89;
+    padding: 8px 19px;
+    -webkit-border-radius: 50px;
+    -moz-border-radius: 50px;
+    -ms-border-radius: 50px;
+    border-radius: 50px;
+    letter-spacing: 1px;
+    color: #BDC3C7;
+} */
+
+#checkout #cardnumber:focus,
+#checkout #cardholder:focus,
+#checkout #cvc:focus,
+.form-holder input[type="text"]:focus,
+.form-holder input[type="password"]:focus,
+.form-holder input[type="email"]:focus,
+.form-holder input[type="checkbox"]:focus,
+.form-holder textarea:focus {
+    border: 1px solid #00b894;
+}
+
+#checkout ::-webkit-input-placeholder {
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-size: 0.9em;
+    color: #BDC3C7;
+}
+
+#checkout #cardnumber {
+    letter-spacing: 3px;
+}
+
+#checkout #cardnumber::-webkit-input-placeholder {
+    font-size: 1em;
+}
+
+#checkout #left {
+    /* width: 41%; */
+    border: 1px solid #6C7A89;
+    -webkit-border-radius: 50px;
+    -moz-border-radius: 50px;
+    -ms-border-radius: 50px;
+    border-radius: 50px;
+    overflow: hidden;
+    /* padding: 3px 5px; */
+    /* padding: 3px 14px; */
+    /* padding: 8px 19px; */
+    padding: 8px 17px;
+    float: left;
+}
+
+#checkout #left #month,
+#checkout #left #year {
+    background: none;
+    border: none;
+    /* padding: 5px; */
+    padding: 1px;
+    -webkit-border-radius: 5px;
+    -moz-border-radius: 5px;
+    -ms-border-radius: 5px;
+    border-radius: 5px;
+    float: left;
+    /* font-size: 0.8em; */
+    letter-spacing: 3px;
+    color: #BDC3C7;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+#checkout #left #month option,
+#checkout #left #year option {
+    /* background: #ECECEC; */
+    background: var(--box-color);
+}
+
+
+#checkout #left #month option:focus,
+#checkout #left #year option:focus {
+    border-color: gray;
+    outline: none;
+}
+
+#checkout #left p {
+    float: left;
+    /* padding-top: 2px; */
+    padding-top: 0px;
+    /* font-size: 1.2em; */
+    color: #BDC3C7;
+    letter-spacing: 3px;
+}
+
+#checkout #cvc {
+    /* width: 48%; */
+    width: 45%;
+    float: left;
+    /* margin-left: 19%; */
+    /* margin-left: 11%; */
+    /* margin-left: 16%; */
+    margin-left: 15%;
+}
+
+/* #checkout .btn,
+.form-holder form button,
+.details button,
+.dates button,
+.add-city,
+.delete-modal button {
+    background: #00b894;
+    border: none;
+    width: 100%; */
+/* padding: 12px 10px 10px 10px; */
+/* padding: 10px 12px;
+    -webkit-border-radius: 50px;
+    -moz-border-radius: 50px;
+    -ms-border-radius: 50px;
+    border-radius: 50px; */
+/* text-transform: uppercase; */
+/* letter-spacing: 2px;
+    font-weight: 400;
+    color: #ECECEC;
+    cursor: pointer;
+} */
+
+/* .form-holder form button,
+.details button,
+.dates button {
+    width: auto;
+} */
+
+/* #checkout .btn:hover,
+.form-holder form button:hover,
+.details button:hover,
+.dates button:hover,
+.add-city:hover,
+.delete-modal button:hover {
+    background: #16A085;
+} */
+
+.form-holder button.to-login,
+.form-holder button.to-register {
+    /* background: #fff; */
+    background: #ececec;
+    background: none;
+    /* color: rgb(89, 34, 216); */
+    color: #00b894;
+    color: whitesmoke;
+    border: 1px solid whitesmoke;
+}
+
+/* .form-holder button.to-login,
+.form-holder button.to-register {
+    background: #fff;
+    background: #ececec;
+    color: rgb(89, 34, 216);
+    color: #00b894;
+} */
+
+.form-holder button.to-login:hover,
+.form-holder button.to-register:hover {
+    /* background: #fff; */
+    background: #ececec;
+    background: none;
+    /* border-color: rgb(112, 67, 219); */
+    outline: none;
+    color: #00b894;
+    border: 1px solid #00b894;
+}
+
+button#login,
+button#register {
+    float: right;
+}
+
+/* .form-holder button.to-login:hover,
+.form-holder button.to-register:hover {
+    background: #fff;
+    background: #ececec;
+    border-color: rgb(112, 67, 219);
+    border: 1px solid #00b894;
+} */

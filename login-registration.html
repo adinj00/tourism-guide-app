@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css"
+        integrity="sha512-MV7K8+y+gLIBoVD59lQIYicR65iaqukzvf/nwasF0nqhPay5w/9lJmVM2hMDcnK1OnMGCdVK+iQrJ7lzPJQd1w=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="css/style-login-signup.css">
+    <link rel="stylesheet" href="checkout-css2.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="input-btn.css">
+    <title>B&H Tour | Login or Signup</title>
+    <style>
+        .toast {
+            top: 3rem;
+        }
+
+        .select {
+            border: 1px solid #6C7A89;
+            -webkit-border-radius: 50px;
+            -moz-border-radius: 50px;
+            -ms-border-radius: 50px;
+            border-radius: 50px;
+            overflow: hidden;
+            padding: 8px 19px;
+            background: var(--input-color);
+            cursor: pointer;
+            margin-bottom: 15px;
+            position: relative;
+            transition: all 0.2s linear;
+        }
+
+        .select:focus-within {
+            border: 1px solid var(--green-color);
+        }
+
+        .select select {
+            background: none;
+            border: none;
+            -webkit-border-radius: 5px;
+            -moz-border-radius: 5px;
+            -ms-border-radius: 5px;
+            border-radius: 5px;
+            /* letter-spacing: 2px; */
+            color: var(--white-color);
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            cursor: pointer;
+            width: 215px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .select select option {
+            background: var(--box-color);
+        }
+
+        .select i {
+            position: absolute;
+            right: 10px;
+            top: 11px;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="full-size">
+        <div class="container">
+            <div class="img-box">
+                <img src="./pictures/logo.svg" alt="Ilustration logo">
+            </div>
+            <div class="form-holder sign-in">
+                <h1>Sign in</h1>
+                <form>
+                    <label for="email">Email<span id="email-lbl"></span></label>
+                    <input type="email" autocomplete="off" id="email" spellcheck="false">
+
+                    <label for="password">Password<span id="password-lbl"></span></label>
+                    <input type="password" id="password" spellcheck="false">
+
+                    <button class="to-sign-up" type="button">Create account</button>
+                    <button id="sign-in" type="button">Sign in</button>
+                </form>
+            </div>
+            <div class="form-holder sign-up hidden">
+                <h1>Create Account</h1>
+                <form>
+                    <label for="reg-name">Name<span id="reg-name-lbl"></span></label>
+                    <input type="text" autocomplete="off" id="reg-name" spellcheck="false">
+
+                    <label for="reg-email">Email<span id="reg-email-lbl"></span></label>
+                    <input type="email" autocomplete="off" id="reg-email" spellcheck="false">
+
+                    <label for="reg-phone">Phone<span id="reg-phone-lbl"></span></label>
+                    <input type="tel" autocomplete="off" id="reg-phone" spellcheck="false">
+
+                    <label for="reg-password">Password<span id="reg-password-lbl"></span></label>
+                    <input type="password" id="reg-password" spellcheck="false">
+
+                    <div>
+                        <label>Country<span id="reg-country-lbl"></span></label>
+                        <div id="reg-country" class="select">
+                            <select id="country-select"></select>
+                            <i class="fa-solid fa-caret-down"></i>
+                        </div>
+                    </div>
+
+                    <label>Gender<span id="reg-gender-lbl"></span></label>
+                    <div class="radio-container">
+                        <label class="radio-label">
+                            <input type="radio" class="gender" name="gender" value="male">
+                            <span class="custom-radio"></span>
+                            Male
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" class="gender" name="gender" value="female">
+                            <span class="custom-radio"></span>
+                            Female
+                        </label>
+                    </div>
+
+                    <button class="to-sign-in" type="button">Sign in instead</button>
+                    <button id="sign-up" type="button">Sign up</button>
+                </form>
+            </div>
+        </div>
+    </main>
+    <div class="toast hidden-toast hidden"></div>
+
+    <script src="js/array-of-users.js"></script>
+    <script src="js/string-operations.js"></script>
+    <script src="js/verification.js"></script>
+    <script src="js/login-registration.js"></script>
+    <script src="js/array-of-places.js"></script>
+    <script src="js/toast.js"></script>
+    <script>
+        const countrySelect = document.querySelector('#country-select');
+        countries.forEach(optionValue => {
+            const option = document.createElement("option");
+            option.text = optionValue.name;
+            option.value = optionValue.id;
+            countrySelect.add(option);
+        });
+    </script>
+</body>
+
+</html>

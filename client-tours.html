@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css"
+        integrity="sha512-MV7K8+y+gLIBoVD59lQIYicR65iaqukzvf/nwasF0nqhPay5w/9lJmVM2hMDcnK1OnMGCdVK+iQrJ7lzPJQd1w=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="checkout-css2.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="input-btn.css">
+    <link rel="stylesheet" href="input-button.css">
+    <title>B&H Tour | Tours</title>
+    <style>
+        .tours-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .tours-container .box {
+            display: flex;
+            background-color: var(--box-in-box-color);
+            margin-bottom: 0;
+            gap: 18px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* .tour-details i {
+            color: var(--green-color);
+            width: 20px;
+        } */
+
+        h3 i,
+        p i {
+            color: var(--green-color);
+            width: 20px;
+        }
+
+        .tour-details i.fa-star {
+            /* width: auto; */
+            color: gray;
+            cursor: pointer;
+        }
+
+        .tours-container .box p {
+            font-size: 12px;
+        }
+
+        .ticket,
+        .cancel,
+        .rate {
+            padding: 0.2rem 0.6rem;
+            font-size: 1.2rem;
+            position: absolute;
+            right: 10px;
+        }
+
+        .ticket {
+            bottom: 10px;
+        }
+
+        .rate {
+            top: 10px;
+        }
+
+        .city-name,
+        .tour-date {
+            position: absolute;
+            left: 10px;
+        }
+
+        .city-name {
+            bottom: 25px
+        }
+
+        .tours-container p.tour-date {
+            bottom: 10px;
+            font-size: 10px;
+        }
+
+        .cancel:hover {
+            background-color: var(--box-in-box-color);
+            color: var(--green-color);
+            outline: 1px solid var(--green-color);
+
+        }
+
+        .corner {
+            width: 2.2em;
+            height: 2.2em;
+            line-height: 2.2;
+        }
+
+        .picture img {
+            width: 180%;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        svg#barcode {
+            width: 100%;
+            margin-top: -10px;
+        }
+
+        div.hidden-toast {
+            top: -7rem;
+        }
+
+        .tours-container .box:hover {
+            background-color: var(--box-in-box-color-2);
+            /* cursor: pointer; */
+        }
+
+        .star-rating {
+            margin-bottom: 10px;
+        }
+
+        .star {
+            font-size: 24px;
+            color: gray;
+            cursor: pointer;
+        }
+
+        .fa-star:hover {
+            color: #ffd700ab;
+            /*Lighter gold color*/
+        }
+
+        .star:hover {
+            color: #ffd700ab;
+            /*Lighter gold color*/
+        }
+
+        .tour-details textarea {
+            padding: 5px;
+            border-radius: 0.7rem;
+            margin-bottom: 0;
+            font-size: 11px;
+            letter-spacing: normal;
+        }
+
+        .delete-modal>div {
+            text-align: left;
+        }
+
+        .delete-modal i {
+            color: var(--green-color);
+            width: 35px;
+            text-align: center;
+        }
+
+        .picture.square-mid {
+            width: 82px;
+            height: 50px;
+            border-radius: 0.7rem;
+            flex: 0 0 auto;
+        }
+
+        .finished-container .box {
+            height: 113px;
+        }
+
+        .review {
+            font-size: 11px;
+            overflow-wrap: anywhere;
+            font-style: italic;
+            overflow-y: auto;
+            height: 60px;
+        }
+
+        .explanation {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="fixed">
+        <h1>B&H Tour</h1>
+    </header>
+    <main>
+        <div class="box">
+            <div class="h-line">
+                <h2>Upcoming tours</h2>
+                <div class="line"></div>
+            </div>
+            <div class="tours-container upcoming-container"></div>
+        </div>
+        <div class="box">
+            <div class="h-line">
+                <h2>Unrated tours</h2>
+                <div class="line"></div>
+            </div>
+            <div class="tours-container urated-container"></div>
+        </div>
+        <div class="box">
+            <div class="h-line">
+                <h2>Finished tours</h2>
+                <div class="line"></div>
+            </div>
+            <div class="tours-container finished-container"></div>
+        </div>
+    </main>
+    <footer class="fixed">
+        <nav>
+            <ul class="menu">
+                <li></li>
+                <li class="active"></li>
+                <li></li>
+                <li></li>
+            </ul>
+        </nav>
+    </footer>
+
+    <p id="selected-rating">Rate this product:</p>
+
+    <div class="delete-modal hidden-modal ticket-modal hidden">
+        <h1>Ticket barcode</h1>
+        <div>
+            <h2 id="point"><i class="fa-solid fa-map-pin"></i></h2>
+            <h2 id="name"><i class="fa-solid fa-street-view"></i></h2>
+            <h2 id="number"><i class="fa-solid fa-phone"></i></h2>
+            <svg id="barcode"></svg>
+        </div>
+    </div>
+    <div class="delete-modal for-cancel hidden-modal hidden">
+        <h1>Cancel Sarajevo tour?</h1>
+        <div>
+            <div class="explanation">To cancel, you have to pay 10€, but the full price will be returned to your bank
+                account</div>
+            <button class="full" id="remove">Confirm</button>
+            <button class="full" id="cancel">Keep</button>
+        </div>
+    </div>
+    <div class="blur hidden"></div>
+    <div class="toast hidden-toast hidden"></div>
+
+    <script>
+        const isGuide = false;
+        const isClient = true;
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+    <script src="script.js"></script>
+    <script src="js/array-of-users.js"></script>
+    <script src="js/array-of-places.js"></script>
+    <script src="js/modal.js"></script>
+    <script src="js/star-rating3.js"></script>
+    <script src="js/client-tours.js"></script>
+    <script src="js/toast.js"></script>
+</body>
+
+</html>

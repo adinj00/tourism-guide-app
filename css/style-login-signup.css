@@ -1,0 +1,138 @@
+.container {
+  display: flex;
+  /* height: 100vh; */
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* margin: 50px 0; */
+  /* margin: 90px 0; */
+}
+
+.img-box {
+  width: 60%;
+  max-width: 400px;
+  margin-bottom: 30px;
+}
+
+.img-box img {
+  width: 100%;
+  vertical-align: top;
+}
+
+.form-holder {
+  width: 85%;
+  max-width: 400px;
+}
+
+/* .form-holder form {
+  width: 90%;
+} */
+
+/* .form-holder form button { */
+/* display: block; */
+/* width: 100%;
+  font-size: 1.3rem;
+  font-weight: bold;
+  padding: 0.7rem 0.9rem;
+  margin-top: 1rem;
+  border-radius: 0.8rem;
+  outline: none;
+  background: rgb(89, 34, 216);
+  color: #fff;
+  cursor: pointer;
+  transition: 0.15s ease-in-out;
+} */
+
+/* .form-holder form button:hover {
+  background: rgb(112, 67, 219);
+} */
+
+.form-holder button.to-login,
+.form-holder button.to-register {
+  background: #fff;
+  color: rgb(89, 34, 216);
+}
+
+.form-holder button.to-login:hover,
+.form-holder button.to-register:hover {
+  background: #fff;
+  border-color: rgb(112, 67, 219);
+}
+
+.form-holder h1 {
+  margin-bottom: 1.5rem;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+.form-holder .form-item {
+  padding-bottom: 1.1rem;
+}
+
+.form-holder .form-item input[type="text"],
+.form-holder .form-item input[type="password"],
+.form-holder .form-item input[type="email"],
+.form-holder .form-item input[type="checkbox"],
+.form-holder .form-item textarea {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  margin-top: 0.3rem;
+  border: 0;
+  background: #f5f8fa;
+  border: 1px solid #ccc;
+  border-radius: 0.8rem;
+  transition: all 0.2s linear;
+  opacity: 0.9;
+}
+
+textarea {
+  resize: none;
+}
+
+.form-holder .form-item input[type="checkbox"].checkbox-round {
+  width: 30px;
+  height: 30px;
+  background-color: white;
+  /* border-radius: 50%; */
+  vertical-align: middle;
+  border: 2px solid #ccc;
+  appearance: none;
+  -webkit-appearance: none;
+  outline: none;
+  cursor: pointer;
+}
+
+.form-holder .form-item input[type="checkbox"].checkbox-round:checked {
+  background-color: rgb(89, 34, 216);
+
+}
+
+/* .form-holder .form-item input[type="checkbox"].checkbox-round:hover {
+  background-color: rgb(112, 67, 219);
+} */
+
+.form-holder .form-item input[type="text"]:focus,
+.form-holder .form-item input[type="password"]:focus,
+.form-holder .form-item input[type="email"]:focus,
+.form-holder .form-item input[type="checkbox"]:focus,
+.form-holder .form-item textarea:focus {
+  border: 1px solid #555;
+  background: #fff;
+  opacity: 1;
+}
+
+.form-holder .form-item.forgot {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -0.8rem;
+}
+
+.form-holder .form-item.forgot a {
+  font-size: 0.9rem;
+  color: rgb(86, 49, 170);
+  text-decoration: none;
+}
+
+.form-holder .form-item.forgot a:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css"
+        integrity="sha512-MV7K8+y+gLIBoVD59lQIYicR65iaqukzvf/nwasF0nqhPay5w/9lJmVM2hMDcnK1OnMGCdVK+iQrJ7lzPJQd1w=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="checkout-css2.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="input-button.css">
+    <link rel="stylesheet" href="input-btn.css">
+    <style>
+        /* ------------------- */
+        .search-box {
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .search-box input {
+            margin-bottom: 10px;
+        }
+
+        .not-active {
+            background-color: var(--box-in-box-color);
+            color: var(--white-decor-color);
+        }
+
+        .not-active:hover {
+            background-color: var(--box-in-box-color);
+            color: var(--green-color);
+        }
+
+        i.fa-circle-xmark {
+            position: absolute;
+            top: 19px;
+            right: 10px;
+            color: var(--white-decor-color);
+            transition: color 0.5s;
+            cursor: pointer;
+        }
+
+        i.fa-circle-xmark:hover {
+            color: var(--green-color);
+        }
+
+        input {
+            padding-right: 35px;
+        }
+    </style>
+    <title>B&H Tour | Home</title>
+</head>
+
+<body>
+    <header class="fixed">
+        <h1>B&H Tour</h1>
+    </header>
+    <main>
+        <div class="search-box">
+            <input type="text" id="search-city" placeholder="Search places" spellcheck="false">
+            <div class="filters">
+                <button id="all" class="filter">All</button>
+                <button id="available" class="filter not-active">Available</button>
+                <button id="unavailable" class="filter not-active">Unavailable</button>
+                <button id="wish-list" class="filter not-active">Wish list</button>
+            </div>
+            <i class="fa-regular fa-circle-xmark fa-xl"></i>
+        </div>
+        <div id="cities-list">
+        </div>
+    </main>
+    <footer class="fixed">
+        <nav>
+            <ul class="menu">
+                <li class="active"></li>
+                <li></li>
+                <li></li>
+                <li></li>
+            </ul>
+        </nav>
+    </footer>
+
+    <script src="js/array-of-users.js"></script>
+    <script>
+        const isGuide = false;
+        const isClient = true;
+        const currentUser = users.find(user => user.role == "client");
+    </script>
+    <script src="script.js"></script>
+    <script src="js/array-of-places.js"></script>
+    <script src="js/places.js"></script>
+</body>
+
+</html>

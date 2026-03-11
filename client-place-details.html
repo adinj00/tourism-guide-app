@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css"
+        integrity="sha512-MV7K8+y+gLIBoVD59lQIYicR65iaqukzvf/nwasF0nqhPay5w/9lJmVM2hMDcnK1OnMGCdVK+iQrJ7lzPJQd1w=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="checkout-css2.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="input-btn.css">
+    <link rel="stylesheet" href="input-button.css">
+    <style>
+        .dates {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .dates .box {
+            display: flex;
+            /* justify-content: space-between; */
+            align-items: center;
+            background-color: var(--box-in-box-color);
+            margin-bottom: 0;
+            gap: 20px;
+            transition: 0.3s background-color ease-out;
+        }
+
+        .dates .box:hover {
+            background-color: var(--box-in-box-color-2);
+            /* cursor: pointer; */
+        }
+
+        iframe {
+            border-radius: 0.8rem;
+            width: 254.92px;
+            height: 254.92px;
+            border: 0;
+        }
+
+        .date {
+            width: 80px;
+        }
+
+        .places-left {
+            width: 40px;
+        }
+
+        .attractions-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .desc {
+            display: flex;
+            padding: 0 10px 4px 15px;
+            align-items: center;
+            margin-top: -10px;
+            color: var(--green-hover-color);
+            justify-content: space-around;
+        }
+    </style>
+    <title>B&H Tour |</title>
+</head>
+
+<body>
+    <header class="fixed">
+        <button class="back-history">
+            <i class="fa-solid fa-angle-left"></i>
+        </button>
+        <h1>B&H Tour</h1>
+    </header>
+    <main>
+        <div class="box">
+            <div class="picture small-border">
+                <span class="viewer__prev">
+                    <i class="fa-solid fa-angle-left"></i>
+                </span>
+                <span class="viewer__next">
+                    <i class="fa-solid fa-angle-right"></i>
+                </span>
+            </div>
+            <div id="placement"></div>
+            <div class="h-line">
+                <h1 class="title"></h1>
+                <div class="line"></div>
+                <i class="fa-heart fa-2x"></i>
+            </div>
+            <p class="description"></p>
+            <div class="h-line">
+                <h2 class="title">Attractions</h2>
+                <div class="line"></div>
+            </div>
+            <div class="attractions-container"></div>
+            <!-- <h2>Mapa</h2> -->
+            <!-- <iframe width="254.92" height="254.92" style="border:0;" allowfullscreen="" loading="lazy" -->
+            <!-- referrerpolicy="no-referrer-when-downgrade"></iframe> -->
+        </div>
+        <div class="box">
+            <div class="h-line">
+                <h2>Tours available</h2>
+                <div class="line"></div>
+            </div>
+            <div class="desc">
+                <div>Date</div>
+                <div>Places</div>
+                <div>Price</div>
+            </div>
+            <div class="dates"></div>
+        </div>
+    </main>
+    <footer class="fixed">
+        <nav>
+            <ul class="menu">
+                <li class="active"></li>
+                <li></li>
+                <li></li>
+                <li></li>
+            </ul>
+        </nav>
+    </footer>
+
+    <script>
+        const isGuide = false;
+        const isClient = true;
+    </script>
+    <script src="script.js"></script>
+    <script src="js/array-of-users.js"></script>
+    <script src="js/array-of-places.js"></script>
+    <script src="js/client-place-details.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,106 @@
+*:focus {
+    outline: none;
+}
+
+#checkout #cardnumber,
+#checkout #cardholder,
+#checkout #cvc,
+.form-holder input[type="text"],
+.form-holder input[type="password"],
+.form-holder input[type="email"],
+.form-holder input[type="checkbox"],
+.form-holder textarea {
+    width: 100%;
+    background: none;
+    border: 1px solid #6C7A89;
+    padding: 8px 19px;
+    -webkit-border-radius: 50px;
+    -moz-border-radius: 50px;
+    -ms-border-radius: 50px;
+    border-radius: 50px;
+    letter-spacing: 1px;
+    color: #BDC3C7;
+}
+
+#checkout #cardnumber:focus,
+#checkout #cardholder:focus,
+#checkout #cvc:focus,
+.form-holder input[type="text"]:focus,
+.form-holder input[type="password"]:focus,
+.form-holder input[type="email"]:focus,
+.form-holder input[type="checkbox"]:focus,
+.form-holder textarea:focus {
+    border: 1px solid #00b894;
+}
+
+/* #checkout .btn,
+.form-holder form button,
+.details button,
+.dates button,
+.add-city,
+.delete-modal button {
+    background: #00b894;
+    border: none;
+    font-weight: 600;
+    color: #ECECEC;
+    color: black;
+    cursor: pointer;
+    transition: 0.15s ease-in-out;
+} */
+
+#checkout .btn {
+    width: 100%;
+}
+
+#checkout .btn,
+.form-holder form button {
+    padding: 10px 12px;
+    /* text-transform: uppercase; */
+    letter-spacing: 2px;
+    border-radius: 50px;
+
+}
+
+/* .details button,
+.dates button {
+    padding: 0.7rem 0.9rem;
+    border-radius: 0.8rem;
+    text-transform: none;
+    letter-spacing: normal;
+} */
+
+#checkout .btn:hover,
+.form-holder form button:hover,
+.details button:hover,
+.dates button:hover,
+.add-city:hover,
+.delete-modal button:hover {
+    background: #16A085;
+}
+
+.form-holder button.to-login,
+.form-holder button.to-register {
+    /* background: #fff; */
+    background: #ececec;
+    background: none;
+    /* color: rgb(89, 34, 216); */
+    color: #00b894;
+    color: whitesmoke;
+    border: 1px solid whitesmoke;
+}
+
+.form-holder button.to-login:hover,
+.form-holder button.to-register:hover {
+    /* background: #fff; */
+    background: #ececec;
+    background: none;
+    /* border-color: rgb(112, 67, 219); */
+    outline: none;
+    color: #00b894;
+    border: 1px solid #00b894;
+}
+
+button#login,
+button#register {
+    float: right;
+}
